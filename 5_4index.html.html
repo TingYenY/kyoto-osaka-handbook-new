@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>京都大阪 5天4夜旅遊手冊</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Zen Maru Gothic & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Zen Maru Gothic"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            skybg: '#F2F7FC',
+            cardbg: '#FFFFFF',
+            azure: {
+              50: '#EEF6FF',
+              100: '#D9ECFF',
+              200: '#B8DCFF',
+              300: '#84C3FF',
+              400: '#4EA3F8',
+              500: '#2A82E4',
+              600: '#1D66BF',
+              700: '#184F96',
+              800: '#163E75',
+              900: '#0F294D',
+            },
+            mist: '#E6F0F8',
+            warmcoral: '#F9736B',
+            softgold: '#F5B841',
+          },
+          boxShadow: {
+            cute: '0 6px 20px -4px rgba(29, 102, 191, 0.12), 0 2px 6px -1px rgba(29, 102, 191, 0.06)',
+            bubble: '0 4px 0 0 rgba(24, 79, 150, 0.15)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F2F7FC;
+      background-image: radial-gradient(#CBE0F5 1.1px, transparent 1.1px);
+      background-size: 22px 22px;
+      color: #0F294D;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .hand-drawn-border {
+      border: 2px solid #D1E4F7;
+    }
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-float {
+      animation: floaty 3.2s ease-in-out infinite;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-panel {
+      animation: fadeInUp 0.25s ease-out;
+    }
+    /* Custom checkbox */
+    .cute-checkbox:checked {
+      background-color: #2A82E4;
+      border-color: #2A82E4;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 md:pb-12">
+
+  <!-- 頂部手繪風格 Hero Header -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b-2 border-azure-100 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- 可愛鳥居小圖示 SVG -->
+        <div class="w-11 h-11 rounded-2xl bg-azure-100 border-2 border-azure-200 flex items-center justify-center shrink-0 animate-float">
+          <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none">
+            <path d="M8 18C18 22 46 22 56 18L58 12C46 16 18 16 6 12L8 18Z" fill="#2A82E4" stroke="#0F294D" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="13" y="25" width="38" height="5" rx="2.5" fill="#4EA3F8" stroke="#0F294D" stroke-width="2.5"/>
+            <path d="M20 20V54M44 20V54" stroke="#0F294D" stroke-width="5" stroke-linecap="round"/>
+            <path d="M20 20V54M44 20V54" stroke="#2A82E4" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="28" y="16" width="8" height="10" rx="2" fill="#F5B841" stroke="#0F294D" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-xl font-black tracking-tight text-azure-900 truncate">京都大阪 5天4夜旅遊手冊</h1>
+          <p class="text-[11px] sm:text-xs font-medium text-azure-600 flex items-center gap-1.5">
+            <span>2027/3/6 – 3/10</span>
+            <span class="inline-block w-1 h-1 rounded-full bg-azure-300"></span>
+            <span>3人行</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- 雲端同步狀態膠囊 -->
+      <div id="syncBadge" class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-azure-50 border-2 border-azure-200 text-xs font-bold text-azure-700">
+        <span id="syncDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+        <span id="syncText">連線中...</span>
+      </div>
+    </div>
+
+    <!-- 桌面版頂部分頁導覽列 -->
+    <nav class="hidden md:block max-w-5xl mx-auto px-4 pb-2.5">
+      <div class="flex items-center gap-2 bg-azure-50/80 p-1.5 rounded-2xl border border-azure-100" id="desktopNav"></div>
+    </nav>
+  </header>
+
+  <!-- 主內容區域 -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 py-5 sm:py-6">
+
+    <!-- 分頁 1：航班住宿 -->
+    <section id="tab-overview" class="tab-panel space-y-5">
+      <!-- 可愛歡迎橫幅 -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-azure-500 via-azure-600 to-azure-800 text-white p-6 sm:p-8 shadow-cute">
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur text-xs font-bold">
+              ✈️ 早春關西療癒之旅
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black tracking-tight">前京都溫泉．後大阪難波</h2>
+            <p class="text-azure-100 text-sm sm:text-base max-w-xl">
+              2027 年 3 月 6 日（六）至 3 月 10 日（三），共 3 位旅伴同行。行程已排除嵐山，串聯天橋立＆伊根舟屋一日遊、清水寺周邊與勝尾寺。
+            </p>
+          </div>
+          <!-- 可愛飛機＋紙鶴 SVG 插圖 -->
+          <div class="hidden sm:flex items-center justify-center w-28 h-28 rounded-3xl bg-white/15 backdrop-blur-sm border border-white/25 shrink-0 animate-float">
+            <svg viewBox="0 0 100 100" class="w-20 h-20" fill="none">
+              <circle cx="50" cy="50" r="38" fill="rgba(255,255,255,0.18)"/>
+              <path d="M18 54L82 26L62 76L48 56L18 54Z" fill="#FFFFFF" stroke="#0F294D" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M48 56L82 26" stroke="#2A82E4" stroke-width="3" stroke-linecap="round"/>
+              <path d="M48 56L52 72L62 63" fill="#B8DCFF" stroke="#0F294D" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="24" cy="30" r="4" fill="#F5B841"/>
+              <circle cx="76" cy="72" r="3.5" fill="#F9736B"/>
+            </svg>
+          </div>
+        </div>
+        <!-- 背景裝飾圓 -->
+        <div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-white/10"></div>
+        <div class="absolute right-24 -top-12 w-28 h-28 rounded-full bg-azure-300/20"></div>
+      </div>
+
+      <!-- 航班資訊雙欄卡片 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- 去程 -->
+        <div class="bg-white rounded-3xl hand-drawn-border p-5 shadow-cute space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-azure-100 text-azure-800 text-xs font-black">
+              🛫 去程航班
+            </span>
+            <span class="text-xs font-bold text-azure-600">2027/3/6（六）</span>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <div class="text-center">
+              <div class="text-2xl sm:text-3xl font-black text-azure-900">11:15</div>
+              <div class="text-xs font-bold text-azure-600 mt-0.5">出發</div>
+            </div>
+            <div class="flex-1 flex flex-col items-center px-2">
+              <div class="text-[11px] font-bold text-azure-500 mb-1">國泰航空</div>
+              <div class="w-full flex items-center gap-1">
+                <div class="w-2 h-2 rounded-full bg-azure-400"></div>
+                <div class="flex-1 border-t-2 border-dashed border-azure-300"></div>
+                <svg viewBox="0 0 24 24" class="w-5 h-5 text-azure-600" fill="currentColor"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+                <div class="flex-1 border-t-2 border-dashed border-azure-300"></div>
+                <div class="w-2 h-2 rounded-full bg-azure-600"></div>
+              </div>
+              <div class="text-[10px] font-medium text-azure-500 mt-1">直飛關西</div>
+            </div>
+            <div class="text-center">
+              <div class="text-2xl sm:text-3xl font-black text-azure-900">14:45</div>
+              <div class="text-xs font-bold text-azure-600 mt-0.5">關西機場 (KIX)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 回程 -->
+        <div class="bg-white rounded-3xl hand-drawn-border p-5 shadow-cute space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-100 text-azure-800 text-xs font-black">
+              🛬 回程航班
+            </span>
+            <span class="text-xs font-bold text-azure-600">2027/3/10（三）</span>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <div class="text-center">
+              <div class="text-2xl sm:text-3xl font-black text-azure-900">16:15</div>
+              <div class="text-xs font-bold text-azure-600 mt-0.5">關西機場 (KIX)</div>
+            </div>
+            <div class="flex-1 flex flex-col items-center px-2">
+              <div class="text-[11px] font-bold text-azure-500 mb-1">國泰航空</div>
+              <div class="w-full flex items-center gap-1">
+                <div class="w-2 h-2 rounded-full bg-azure-400"></div>
+                <div class="flex-1 border-t-2 border-dashed border-azure-300"></div>
+                <svg viewBox="0 0 24 24" class="w-5 h-5 text-azure-600" fill="currentColor"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+                <div class="flex-1 border-t-2 border-dashed border-azure-300"></div>
+                <div class="w-2 h-2 rounded-full bg-azure-600"></div>
+              </div>
+              <div class="text-[10px] font-medium text-azure-500 mt-1">建議 14:15 前抵達</div>
+            </div>
+            <div class="text-center">
+              <div class="text-2xl sm:text-3xl font-black text-azure-900">18:30</div>
+              <div class="text-xs font-bold text-azure-600 mt-0.5">返抵台灣</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 住宿資訊雙欄卡片 -->
+      <div class="space-y-3">
+        <h3 class="text-lg font-black text-azure-900 flex items-center gap-2 px-1">
+          <span>🏨</span> 精選住宿（共 4 晚）
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- 住宿 1：御宿野乃 -->
+          <div class="bg-white rounded-3xl hand-drawn-border overflow-hidden shadow-cute flex flex-col">
+            <div class="relative h-36 bg-gradient-to-br from-azure-200 via-sky-100 to-azure-100 flex items-center justify-center p-4">
+              <!-- 手繪溫泉 SVG -->
+              <svg viewBox="0 0 160 100" class="w-36 h-24">
+                <ellipse cx="80" cy="72" rx="58" ry="18" fill="#4EA3F8" stroke="#0F294D" stroke-width="3"/>
+                <ellipse cx="80" cy="70" rx="46" ry="11" fill="#84C3FF"/>
+                <path d="M58 55C54 45 64 40 60 28" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none"/>
+                <path d="M80 52C76 40 86 35 82 22" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none"/>
+                <path d="M102 55C98 45 108 40 104 28" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none"/>
+                <circle cx="32" cy="40" r="8" fill="#F9736B" stroke="#0F294D" stroke-width="2.5"/>
+                <circle cx="130" cy="36" r="6" fill="#F5B841" stroke="#0F294D" stroke-width="2"/>
+              </svg>
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 text-azure-800 text-xs font-black border border-azure-200">
+                3/6 – 3/8（2 晚）
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <h4 class="text-lg font-black text-azure-900">御宿野乃 京都七條</h4>
+                <p class="text-xs font-bold text-azure-500 mt-0.5">Onyado Nono Kyoto Shichijo</p>
+                <div class="flex flex-wrap gap-1.5 mt-3">
+                  <span class="px-2.5 py-1 rounded-full bg-azure-50 text-azure-700 text-xs font-bold border border-azure-100">♨️ 天然溫泉大浴場</span>
+                  <span class="px-2.5 py-1 rounded-full bg-azure-50 text-azure-700 text-xs font-bold border border-azure-100">🧖 三溫暖設施</span>
+                  <span class="px-2.5 py-1 rounded-full bg-azure-50 text-azure-700 text-xs font-bold border border-azure-100">🍱 高評價早餐</span>
+                  <span class="px-2.5 py-1 rounded-full bg-azure-50 text-azure-700 text-xs font-bold border border-azure-100">🚉 近京都車站</span>
+                </div>
+              </div>
+              <p class="text-xs text-azure-700 bg-azure-50/70 rounded-2xl p-3 leading-relaxed">
+                日式榻榻米風格溫泉飯店，Day 1 搭 HARUKA 抵達與 Day 2 參加天橋立一日遊集合都十分方便。
+              </p>
+            </div>
+          </div>
+
+          <!-- 住宿 2：難波日和 -->
+          <div class="bg-white rounded-3xl hand-drawn-border overflow-hidden shadow-cute flex flex-col">
+            <div class="relative h-36 bg-gradient-to-br from-sky-200 via-azure-100 to-indigo-100 flex items-center justify-center p-4">
+              <!-- 手繪行李箱與大樓 SVG -->
+              <svg viewBox="0 0 160 100" class="w-36 h-24">
+                <rect x="28" y="34" width="38" height="48" rx="6" fill="#FFFFFF" stroke="#0F294D" stroke-width="3"/>
+                <rect x="36" y="42" width="8" height="8" rx="2" fill="#84C3FF"/>
+                <rect x="50" y="42" width="8" height="8" rx="2" fill="#84C3FF"/>
+                <rect x="36" y="56" width="8" height="8" rx="2" fill="#84C3FF"/>
+                <rect x="50" y="56" width="8" height="8" rx="2" fill="#84C3FF"/>
+                <rect x="78" y="46" width="48" height="36" rx="8" fill="#2A82E4" stroke="#0F294D" stroke-width="3"/>
+                <path d="M92 46V36C92 33.8 93.8 32 96 32H108C110.2 32 112 33.8 112 36V46" stroke="#0F294D" stroke-width="3" fill="none"/>
+                <rect x="88" y="56" width="28" height="5" rx="2.5" fill="#B8DCFF"/>
+                <circle cx="90" cy="84" r="4" fill="#0F294D"/>
+                <circle cx="114" cy="84" r="4" fill="#0F294D"/>
+                <circle cx="128" cy="28" r="7" fill="#F5B841" stroke="#0F294D" stroke-width="2"/>
+              </svg>
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 text-azure-800 text-xs font-black border border-azure-200">
+                3/8 – 3/10（2 晚）
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <h4 class="text-lg font-black text-azure-900">大阪難波站前日和飯店</h4>
+                <p class="text-xs font-bold text-azure-500 mt-0.5">Hiyori Hotel Osaka Namba Station</p>
+                <div class="flex flex-wrap gap-1.5 mt-3">
+                  <span class="px-2.5 py-1 rounded-full bg-azure-50 text-azure-700 text-xs font-bold border border-azure-100">🚆 緊鄰南海難波站</span>
+                  <span class="px-2.5 py-1 rounded-full bg-azure-50 text-azure-700 text-xs font-bold border border-azure-100">🍹 免費飲料暢飲</span>
+                  <span class="px-2.5 py-1 rounded-full bg-azure-50 text-azure-700 text-xs font-bold border border-azure-100">🛍️ 近道頓堀商圈</span>
+                </div>
+              </div>
+              <p class="text-xs text-azure-700 bg-azure-50/70 rounded-2xl p-3 leading-relaxed">
+                位於浪速區難波中，Day 5 退房寄放行李、最後採買後搭南海電鐵 Rapi:t 直達關西機場超級省力。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 旅遊小提醒卡片 -->
+      <div class="bg-white rounded-3xl hand-drawn-border p-5 shadow-cute">
+        <h3 class="text-base font-black text-azure-900 flex items-center gap-2 mb-3">
+          <span>💡</span> 3 月初早春旅遊小提醒
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-azure-50 rounded-2xl p-3.5 border border-azure-100">
+            <div class="font-black text-azure-900 mb-1">🧥 洋蔥式穿搭</div>
+            <p class="text-azure-700 leading-relaxed">3 月初京阪早晚偏涼，伊根灣海風較強，建議攜帶防風外套、圍巾與保暖內搭。</p>
+          </div>
+          <div class="bg-azure-50 rounded-2xl p-3.5 border border-azure-100">
+            <div class="font-black text-azure-900 mb-1">🛂 護照 & VJW</div>
+            <p class="text-azure-700 leading-relaxed">確認護照效期超過 6 個月，出發前先填寫好 Visit Japan Web 入境與海關 QR Code。</p>
+          </div>
+          <div class="bg-azure-50 rounded-2xl p-3.5 border border-azure-100">
+            <div class="font-black text-azure-900 mb-1">🔋 行動電源規定</div>
+            <p class="text-azure-700 leading-relaxed">行動電源務必隨身攜帶上飛機，嚴禁託運；一日遊拍照整天建議備足電量。</p>
+          </div>
+          <div class="bg-azure-50 rounded-2xl p-3.5 border border-azure-100">
+            <div class="font-black text-azure-900 mb-1">💳 交通卡儲值</div>
+            <p class="text-azure-700 leading-relaxed">勝尾寺巴士採無現金支付，請預先在手機或車站儲值足夠的 ICOCA / Suica。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 分頁 2：每日行程 -->
+    <section id="tab-itinerary" class="tab-panel hidden space-y-4">
+      <!-- 日期時間軸切換器 -->
+      <div class="flex gap-2 overflow-x-auto hide-scrollbar pb-1" id="daySelector"></div>
+      <!-- 當天概要卡 -->
+      <div id="daySummaryCard" class="bg-white rounded-3xl hand-drawn-border p-5 shadow-cute"></div>
+      <!-- 當天時間軸 -->
+      <div id="dayTimeline" class="space-y-3"></div>
+    </section>
+
+    <!-- 分頁 3：交通指南 -->
+    <section id="tab-transport" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-3xl hand-drawn-border p-5 shadow-cute">
+        <h2 class="text-xl font-black text-azure-900 flex items-center gap-2">
+          <span>🚄</span> 核心交通總覽
+        </h2>
+        <p class="text-xs sm:text-sm text-azure-600 mt-1">已為您整理本次京阪 5 天 4 夜最重要的三段幹線與實務付款提醒。</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- HARUKA -->
+        <div class="bg-white rounded-3xl hand-drawn-border p-5 shadow-cute space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-azure-100 text-azure-800 text-xs font-black">Day 1 去程</span>
+            <span class="text-xs font-bold text-azure-500">約 80 分鐘</span>
+          </div>
+          <h3 class="text-lg font-black text-azure-900">關西機場 → 京都車站</h3>
+          <div class="text-sm font-bold text-azure-600">JR 特急 HARUKA 關西機場快線</div>
+          <p class="text-xs text-azure-700 leading-relaxed bg-azure-50 rounded-2xl p-3">
+            下飛機入境後直達京都車站，免拖行李轉車。抵達後步行即可入住「御宿野乃 京都七條」。
+          </p>
+        </div>
+
+        <!-- 勝尾寺 -->
+        <div class="bg-white rounded-3xl hand-drawn-border p-5 shadow-cute space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-sky-100 text-azure-800 text-xs font-black">Day 4 往返</span>
+            <span class="text-xs font-bold text-azure-500">約 55 分鐘</span>
+          </div>
+          <h3 class="text-lg font-black text-azure-900">難波 ↔ 勝尾寺</h3>
+          <div class="text-sm font-bold text-azure-600">御堂筋線 → 箕面萱野站 → 阪急巴士 30</div>
+          <div class="text-xs text-azure-700 leading-relaxed bg-azure-50 rounded-2xl p-3 space-y-1.5">
+            <p>• 巴士單程成人 <strong>¥800</strong>（來回 ¥1,600）。</p>
+            <p>• <strong class="text-warmcoral">無現金支付：</strong>需預先儲值 ICOCA / Suica 或刷卡買專用乘車券。</p>
+            <p>• <strong>3 人省時備案：</strong>在箕面萱野站改搭計程車，單程約 15–17 分、車資約 <strong>¥3,000–3,500</strong>。</p>
+          </div>
+        </div>
+
+        <!-- Rapi:t -->
+        <div class="bg-white rounded-3xl hand-drawn-border p-5 shadow-cute space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-indigo-100 text-azure-800 text-xs font-black">Day 5 回程</span>
+            <span class="text-xs font-bold text-azure-500">約 38 分鐘</span>
+          </div>
+          <h3 class="text-lg font-black text-azure-900">難波 → 關西機場</h3>
+          <div class="text-sm font-bold text-azure-600">南海電鐵特急 Rapi:t</div>
+          <p class="text-xs text-azure-700 leading-relaxed bg-azure-50 rounded-2xl p-3">
+            全車對號座、行李置放空間充足。建議 <strong>13:30</strong> 左右從南海難波站上車，14:15 抵達機場銜接 16:15 航班。
+          </p>
+        </div>
+      </div>
+
+      <!-- 實務提醒 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-3xl hand-drawn-border p-5 shadow-cute flex gap-4 items-start">
+          <div class="w-12 h-12 rounded-2xl bg-azure-100 flex items-center justify-center text-2xl shrink-0">📱</div>
+          <div>
+            <h4 class="font-black text-azure-900">ICOCA / Suica 手機綁定</h4>
+            <p class="text-xs text-azure-700 leading-relaxed mt-1">
+              市區地鐵、巴士與超商皆可直接感應支付。iPhone 可直接於錢包加入 ICOCA / Suica 並用信用卡線上儲值，省去現場買票排隊時間。
+            </p>
+          </div>
+        </div>
+        <div class="bg-white rounded-3xl hand-drawn-border p-5 shadow-cute flex gap-4 items-start">
+          <div class="w-12 h-12 rounded-2xl bg-azure-100 flex items-center justify-center text-2xl shrink-0">🧳</div>
+          <div>
+            <h4 class="font-black text-azure-900">Day 3 行李寄送（宅急便）建議</h4>
+            <p class="text-xs text-azure-700 leading-relaxed mt-1">
+              Day 3 上午退房後要走訪清水寺周邊階梯，建議把大件行李交由宅急便直接寄往「大阪難波站前日和飯店」或寄放於京都車站置物櫃，輕裝逛街更輕鬆。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 分頁 4：記帳（多人即時共編） -->
+    <section id="tab-budget" class="tab-panel hidden space-y-5">
+      <!-- 頂部匯率與旅伴設定列 -->
+      <div class="bg-white rounded-3xl hand-drawn-border p-5 shadow-cute space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-black text-azure-900 flex items-center gap-2">
+              <span>💰</span> 旅費記帳 & 3人AA結算
+            </h2>
+            <p class="text-xs text-azure-600 mt-0.5">新增或修改的每一筆花費都會即時同步給所有旅伴。</p>
+          </div>
+          <div class="flex items-center gap-2 bg-azure-50 px-3 py-2 rounded-2xl border border-azure-200 self-start">
+            <span class="text-xs font-bold text-azure-700">1 JPY =</span>
+            <input id="exchangeRateInput" type="number" step="0.001" min="0.01" class="w-20 px-2 py-1 rounded-xl border border-azure-200 bg-white text-sm font-black text-azure-900 text-center focus:outline-none focus:ring-2 focus:ring-azure-400" value="0.21" />
+            <span class="text-xs font-bold text-azure-700">TWD</span>
+          </div>
+        </div>
+
+        <!-- 自訂旅伴名字 -->
+        <div class="grid grid-cols-3 gap-2 sm:gap-3 pt-1">
+          <div class="flex flex-col gap-1">
+            <label class="text-[11px] font-bold text-azure-500 pl-1">旅伴 A 名稱</label>
+            <input id="travelerName0" type="text" class="w-full px-3 py-2 rounded-2xl border-2 border-azure-100 bg-azure-50/50 text-sm font-bold text-azure-900 focus:bg-white focus:border-azure-400 focus:outline-none" value="旅伴 A" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-[11px] font-bold text-azure-500 pl-1">旅伴 B 名稱</label>
+            <input id="travelerName1" type="text" class="w-full px-3 py-2 rounded-2xl border-2 border-azure-100 bg-azure-50/50 text-sm font-bold text-azure-900 focus:bg-white focus:border-azure-400 focus:outline-none" value="旅伴 B" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-[11px] font-bold text-azure-500 pl-1">旅伴 C 名稱</label>
+            <input id="travelerName2" type="text" class="w-full px-3 py-2 rounded-2xl border-2 border-azure-100 bg-azure-50/50 text-sm font-bold text-azure-900 focus:bg-white focus:border-azure-400 focus:outline-none" value="旅伴 C" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 總覽統計卡片 -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-gradient-to-br from-azure-500 to-azure-700 text-white rounded-3xl p-5 shadow-cute">
+          <div class="text-xs font-bold text-azure-100">總花費（換算 TWD）</div>
+          <div id="totalTwd" class="text-3xl font-black mt-1">NT$ 0</div>
+          <div id="totalJpyEquiv" class="text-xs text-azure-100 mt-1">約 ¥0 JPY</div>
+        </div>
+        <div class="bg-white rounded-3xl hand-drawn-border p-5 shadow-cute">
+          <div class="text-xs font-bold text-azure-500">每人平均分攤（3 人）</div>
+          <div id="perPersonTwd" class="text-2xl font-black text-azure-900 mt-1">NT$ 0</div>
+          <div id="perPersonJpy" class="text-xs text-azure-500 mt-1">約 ¥0 JPY / 人</div>
+        </div>
+        <div class="bg-white rounded-3xl hand-drawn-border p-5 shadow-cute">
+          <div class="text-xs font-bold text-azure-500">紀錄筆數</div>
+          <div id="expenseCount" class="text-2xl font-black text-azure-900 mt-1">0 筆</div>
+          <div class="text-xs text-azure-500 mt-1">點擊下方按鈕新增花費</div>
+        </div>
+      </div>
+
+      <!-- 新增 / 編輯花費表單 -->
+      <form id="expenseForm" class="bg-white rounded-3xl hand-drawn-border p-5 shadow-cute space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 id="expenseFormTitle" class="text-base font-black text-azure-900">➕ 新增一筆花費</h3>
+          <button type="button" id="cancelEditExpenseBtn" class="hidden text-xs font-bold text-warmcoral px-3 py-1 rounded-full bg-red-50">取消編輯</button>
+        </div>
+        <input type="hidden" id="editExpenseId" value="" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-azure-700 mb-1">日期</label>
+            <select id="expDate" class="w-full px-3 py-2.5 rounded-2xl border-2 border-azure-100 bg-azure-50/40 text-sm font-bold focus:bg-white focus:border-azure-400 focus:outline-none">
+              <option value="3/6">3/6（Day 1）</option>
+              <option value="3/7">3/7（Day 2）</option>
+              <option value="3/8">3/8（Day 3）</option>
+              <option value="3/9">3/9（Day 4）</option>
+              <option value="3/10">3/10（Day 5）</option>
+              <option value="行前">行前預付</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-azure-700 mb-1">項目名稱</label>
+            <input id="expTitle" required type="text" placeholder="例：一蘭拉麵、HARUKA車票" class="w-full px-3 py-2.5 rounded-2xl border-2 border-azure-100 bg-azure-50/40 text-sm font-medium focus:bg-white focus:border-azure-400 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-azure-700 mb-1">分類</label>
+            <select id="expCategory" class="w-full px-3 py-2.5 rounded-2xl border-2 border-azure-100 bg-azure-50/40 text-sm font-bold focus:bg-white focus:border-azure-400 focus:outline-none">
+              <option value="餐飲">🍜 餐飲</option>
+              <option value="交通">🚄 交通</option>
+              <option value="住宿">🏨 住宿</option>
+              <option value="門票">🎫 門票</option>
+              <option value="伴手禮">🎁 伴手禮</option>
+              <option value="其他">✨ 自訂分類...</option>
+            </select>
+          </div>
+          <div id="customCatWrap" class="hidden">
+            <label class="block text-xs font-bold text-azure-700 mb-1">自訂分類名稱</label>
+            <input id="expCustomCategory" type="text" placeholder="例：藥妝、扭蛋" class="w-full px-3 py-2.5 rounded-2xl border-2 border-azure-100 bg-azure-50/40 text-sm font-medium focus:bg-white focus:border-azure-400 focus:outline-none" />
+          </div>
+          <div class="flex gap-2">
+            <div class="flex-1">
+              <label class="block text-xs font-bold text-azure-700 mb-1">金額</label>
+              <input id="expAmount" required type="number" step="any" min="0" placeholder="0" class="w-full px-3 py-2.5 rounded-2xl border-2 border-azure-100 bg-azure-50/40 text-sm font-bold focus:bg-white focus:border-azure-400 focus:outline-none" />
+            </div>
+            <div class="w-24">
+              <label class="block text-xs font-bold text-azure-700 mb-1">幣別</label>
+              <select id="expCurrency" class="w-full px-2 py-2.5 rounded-2xl border-2 border-azure-100 bg-azure-50/40 text-sm font-bold focus:bg-white focus:border-azure-400 focus:outline-none">
+                <option value="JPY">JPY</option>
+                <option value="TWD">TWD</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-azure-700 mb-1">誰付款</label>
+            <select id="expPayer" class="w-full px-3 py-2.5 rounded-2xl border-2 border-azure-100 bg-azure-50/40 text-sm font-bold focus:bg-white focus:border-azure-400 focus:outline-none"></select>
+          </div>
+        </div>
+        <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-azure-500 hover:bg-azure-600 active:scale-[0.98] text-white font-black text-sm shadow-bubble transition">
+          儲存這筆花費
+        </button>
+      </form>
+
+      <!-- 分類統計 & 3 人 AA 結算 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-3xl hand-drawn-border p-5 shadow-cute space-y-3">
+          <h3 class="text-base font-black text-azure-900">📊 各分類花費比例</h3>
+          <div id="categoryBreakdown" class="space-y-2.5 text-sm"></div>
+        </div>
+        <div class="bg-white rounded-3xl hand-drawn-border p-5 shadow-cute space-y-3">
+          <h3 class="text-base font-black text-azure-900">🤝 3 人已付與均攤結算</h3>
+          <div id="settlementBreakdown" class="space-y-2.5 text-sm"></div>
+        </div>
+      </div>
+
+      <!-- 花費明細清單 -->
+      <div class="bg-white rounded-3xl hand-drawn-border p-5 shadow-cute space-y-3">
+        <h3 class="text-base font-black text-azure-900">🧾 花費明細</h3>
+        <div id="expenseList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- 分頁 5：行李準備（多人即時共編） -->
+    <section id="tab-packing" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl hand-drawn-border p-5 shadow-cute space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-black text-azure-900 flex items-center gap-2">
+              <span>🧳</span> 行李準備清單
+            </h2>
+            <p class="text-xs text-azure-600 mt-0.5">已預設京阪 3 月初早春必備清單，旅伴可一起新增、勾選與編輯。</p>
+          </div>
+          <div id="packingProgressText" class="text-sm font-black text-azure-700 bg-azure-50 px-3.5 py-1.5 rounded-full border border-azure-200 self-start">
+            已完成 0 / 0 項
+          </div>
+        </div>
+        <!-- 進度條 -->
+        <div class="w-full h-3.5 bg-azure-100 rounded-full overflow-hidden">
+          <div id="packingProgressBar" class="h-full bg-gradient-to-r from-azure-400 to-azure-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- 新增行李表單 -->
+      <form id="packingForm" class="bg-white rounded-3xl hand-drawn-border p-4 shadow-cute flex flex-col sm:flex-row gap-2.5">
+        <select id="packCategory" class="sm:w-44 px-3 py-2.5 rounded-2xl border-2 border-azure-100 bg-azure-50/40 text-sm font-bold focus:bg-white focus:border-azure-400 focus:outline-none">
+          <option value="重要證件">重要證件</option>
+          <option value="衣物穿搭">衣物穿搭</option>
+          <option value="電子用品">電子用品</option>
+          <option value="個人藥品/盥洗">個人藥品/盥洗</option>
+          <option value="旅遊小物">旅遊小物</option>
+        </select>
+        <input id="packItemName" required type="text" placeholder="輸入要攜帶的物品..." class="flex-1 px-4 py-2.5 rounded-2xl border-2 border-azure-100 bg-azure-50/40 text-sm font-medium focus:bg-white focus:border-azure-400 focus:outline-none" />
+        <button type="submit" class="px-5 py-2.5 rounded-2xl bg-azure-500 hover:bg-azure-600 text-white font-black text-sm shadow-bubble transition shrink-0">
+          ➕ 加入
+        </button>
+      </form>
+
+      <!-- 分組清單容器 -->
+      <div id="packingGroups" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- 分頁 6：打卡地點 -->
+    <section id="tab-spots" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl hand-drawn-border p-5 shadow-cute flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xl font-black text-azure-900 flex items-center gap-2">
+            <span>📸</span> 必拍打卡地點
+          </h2>
+          <p class="text-xs text-azure-600 mt-0.5">點擊卡片即可標記「已打卡」，狀態會即時同步給旅伴！</p>
+        </div>
+        <div id="spotsProgressText" class="text-sm font-black text-azure-700 bg-azure-50 px-3.5 py-1.5 rounded-full border border-azure-200 self-start">
+          已收集 0 / 8 個
+        </div>
+      </div>
+
+      <div id="spotsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+  </main>
+
+  <!-- 手機版底部固定導覽列 -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t-2 border-azure-100 shadow-lg px-2 py-1.5">
+    <div class="grid grid-cols-6 gap-1" id="mobileNav"></div>
+  </nav>
+
+  <!-- 自訂訊息提示框 (取代 alert) -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div class="px-4 py-2 rounded-full bg-azure-900 text-white text-xs font-bold shadow-lg flex items-center gap-2">
+      <span>✨</span><span id="toastMsg">已儲存</span>
+    </div>
+  </div>
+
+  <!-- Firebase 即時共編與主程式 -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore, doc, setDoc, onSnapshot, collection, addDoc, updateDoc, deleteDoc
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ====== 靜態資料定義 ======
+    const TABS = [
+      { id: 'overview', label: '航班住宿', icon: '✈️' },
+      { id: 'itinerary', label: '每日行程', icon: '🗓️' },
+      { id: 'transport', label: '交通指南', icon: '🚄' },
+      { id: 'budget', label: '記帳', icon: '💰' },
+      { id: 'packing', label: '行李準備', icon: '🧳' },
+      { id: 'spots', label: '打卡地點', icon: '📸' },
+    ];
+
+    const ITINERARY_DATA = [
+      {
+        day: 1, date: '3/6（六）', title: '抵達關西 → 入住京都溫泉旅館',
+        hotel: '御宿野乃 京都七條',
+        items: [
+          { time: '14:45', mode: '飛機', icon: '✈️', name: '抵達關西國際機場 (KIX)', stay: '入境領行李約 60 分' },
+          { time: '15:45', mode: '特急列車', icon: '🚄', name: 'JR 特急 HARUKA 直達京都車站', stay: '車程約 80 分' },
+          { time: '17:30', mode: '步行', icon: '🚶', name: '入住「御宿野乃 京都七條」', stay: 'Check-in & 放行李' },
+          { time: '18:30', mode: '步行', icon: '🍜', name: '京都車站周邊晚餐', stay: '約 1.5 小時' },
+          { time: '20:30', mode: '館內', icon: '♨️', name: '享受天然溫泉大浴場與三溫暖', stay: '放鬆休息' },
+        ]
+      },
+      {
+        day: 2, date: '3/7（日）', title: 'KKday 天橋立 & 伊根舟屋一日遊',
+        hotel: '御宿野乃 京都七條',
+        items: [
+          { time: '清晨', mode: '步行', icon: '🚶', name: '京都車站集合點報到', stay: '依 KKday 集合時間' },
+          { time: '全天', mode: '包車/一日遊', icon: '🚌', name: 'KKday 天橋立 & 伊根舟屋一日遊', stay: '約 10–11 小時（伊根灣遊船、舟屋聚落、展望台）' },
+          { time: '傍晚', mode: '包車/一日遊', icon: '🚌', name: '返回京都車站', stay: '下車後彈性晚餐' },
+          { time: '晚間', mode: '館內', icon: '♨️', name: '回御宿野乃泡湯休息', stay: '續住京都' },
+        ]
+      },
+      {
+        day: 3, date: '3/8（一）', title: '清水寺周邊 → 移動至大阪難波',
+        hotel: '大阪難波站前日和飯店',
+        items: [
+          { time: '09:30', mode: '行李寄送', icon: '🧳', name: '退房寄放行李（可寄往大阪飯店或車站）', stay: '輕裝出發' },
+          { time: '10:00', mode: '巴士/計程車', icon: '⛩️', name: '清水寺、二年坂、三年坂、八坂神社、祇園', stay: '約 3.5 小時' },
+          { time: '13:30', mode: '步行', icon: '🍱', name: '祇園 / 河原町周邊午餐', stay: '約 1.5 小時' },
+          { time: '15:30', mode: '地鐵/電車', icon: '🚆', name: '搭電車前往大阪難波', stay: '約 60 分鐘' },
+          { time: '16:45', mode: '步行', icon: '🏨', name: '入住「大阪難波站前日和飯店」', stay: 'Check-in' },
+          { time: '18:30', mode: '步行', icon: '🌃', name: '道頓堀、心齋橋晚餐與散步', stay: '自由時間' },
+        ]
+      },
+      {
+        day: 4, date: '3/9（二）', title: '勝尾寺 → 梅田商圈 → 難波/夜景',
+        hotel: '大阪難波站前日和飯店',
+        items: [
+          { time: '08:30', mode: '地鐵', icon: '🚇', name: '難波搭御堂筋線直通「箕面萱野站」', stay: '約 30–35 分鐘' },
+          { time: '09:15', mode: '巴士/計程車', icon: '🚌', name: '阪急巴士特急 30 號（或 3 人分攤計程車約 15–17 分）', stay: '上山至勝尾寺' },
+          { time: '09:45', mode: '步行', icon: '👺', name: '參拜勝尾寺（達摩奉納區、本堂）', stay: '約 2 小時' },
+          { time: '12:30', mode: '地鐵/巴士', icon: '🛍️', name: '下山返回梅田商圈（Grand Front Osaka、LUCUA、阪急百貨）', stay: '午餐與購物' },
+          { time: '18:00', mode: '地鐵', icon: '🌃', name: '回難波或阿倍野展望台看夜景與晚餐', stay: '最後一晚' },
+        ]
+      },
+      {
+        day: 5, date: '3/10（三）', title: '難波最後採買 → 返台',
+        hotel: '溫暖的家',
+        items: [
+          { time: '09:30', mode: '行李寄放', icon: '🧳', name: '退房並將行李寄放於飯店櫃台', stay: '準備最後衝刺' },
+          { time: '10:00', mode: '步行', icon: '🛍️', name: '難波 Parks、高島屋、藥妝店最後採買', stay: '約 2 小時' },
+          { time: '12:00', mode: '步行', icon: '🍜', name: '難波周邊午餐', stay: '約 1 小時' },
+          { time: '13:15', mode: '步行', icon: '🚶', name: '回飯店領行李步行至南海難波站', stay: '準備搭車' },
+          { time: '13:30', mode: '特急列車', icon: '🚆', name: '搭乘南海電鐵特急 Rapi:t 直達關西機場', stay: '約 38 分鐘' },
+          { time: '14:15', mode: '步行', icon: '🛫', name: '抵達關西機場辦理登機與退稅', stay: '緩衝 2 小時' },
+          { time: '16:15', mode: '飛機', icon: '✈️', name: '國泰航空起飛（18:30 抵達）', stay: '旅途愉快！' },
+        ]
+      }
+    ];
+
+    const SPOTS_DATA = [
+      { id: 'kiyomizu', name: '清水寺', area: '京都東山', tag: '世界遺產', emoji: '⛩️', desc: '必拍清水舞台與早春山景。' },
+      { id: 'ninenzaka', name: '二年坂・三年坂', area: '京都東山', tag: '古風老街', emoji: '🏮', desc: '石板坡道與町家建築超好拍。' },
+      { id: 'amanohashidate', name: '天橋立展望台', area: '京都海之京都', tag: '日本三景', emoji: '🌉', desc: '經典飛龍觀沙洲全景。' },
+      { id: 'ine', name: '伊根舟屋', area: '京都海之京都', tag: '海上聚落', emoji: '🛶', desc: '搭遊船從海上拍一整排舟屋。' },
+      { id: 'katsuoji', name: '勝尾寺達摩奉納區', area: '大阪箕面', tag: '勝運達摩', emoji: '👺', desc: '滿山滿谷可愛紅達摩打卡！' },
+      { id: 'dotonbori', name: '道頓堀固力果跑跑人', area: '大阪難波', tag: '大阪地標', emoji: '🏃', desc: '夜晚霓虹倒影必拍合照。' },
+      { id: 'shinsaibashi', name: '心齋橋筋', area: '大阪難波', tag: '購物天堂', emoji: '🛍️', desc: '藥妝、服飾與伴手禮一網打盡。' },
+      { id: 'onyado', name: '御宿野乃溫泉', area: '京都七條', tag: '療癒泡湯', emoji: '♨️', desc: '換上浴衣享受天然溫泉大浴場。' },
+    ];
+
+    const DEFAULT_PACKING = [
+      { category: '重要證件', name: '護照（效期6個月以上）', checked: false },
+      { category: '重要證件', name: 'Visit Japan Web QR Code 截圖', checked: false },
+      { category: '重要證件', name: '日圓現金 & 海外回饋信用卡', checked: false },
+      { category: '重要證件', name: 'ICOCA / Suica 交通卡（手機綁定）', checked: false },
+      { category: '衣物穿搭', name: '防風保暖外套（伊根灣海風大）', checked: false },
+      { category: '衣物穿搭', name: '洋蔥式上衣與保暖內搭', checked: false },
+      { category: '衣物穿搭', name: '好走的球鞋（清水寺與勝尾寺階梯多）', checked: false },
+      { category: '衣物穿搭', name: '圍巾 / 薄毛帽', checked: false },
+      { category: '電子用品', name: '行動電源（務必隨身帶上機！）', checked: false },
+      { category: '電子用品', name: '日本 eSIM / 漫遊開通確認', checked: false },
+      { category: '電子用品', name: '手機充電線與插頭', checked: false },
+      { category: '個人藥品/盥洗', name: '常備藥（感冒藥、腸胃藥、止痛藥）', checked: false },
+      { category: '個人藥品/盥洗', name: '護唇膏與保濕乳液（早春偏乾）', checked: false },
+      { category: '旅遊小物', name: '摺疊購物袋（藥妝採買用）', checked: false },
+      { category: '旅遊小物', name: '摺疊雨傘', checked: false },
+    ];
+
+    // ====== 狀態管理 ======
+    let currentTab = 'overview';
+    let currentDay = 1;
+    let db = null;
+    let auth = null;
+    let user = null;
+    let appId = typeof __app_id !== 'undefined' ? __app_id : 'kyoto-osaka-handbook';
+
+    let settings = {
+      rate: 0.21,
+      travelers: ['旅伴 A', '旅伴 B', '旅伴 C'],
+      checkedSpots: {},
+    };
+    let expenses = [];
+    let packingItems = [];
+
+    // ====== UI 工具函式 ======
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('opacity-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('opacity-0'), 1800);
+    }
+
+    function setSyncStatus(mode, text) {
+      const dot = document.getElementById('syncDot');
+      const label = document.getElementById('syncText');
+      label.textContent = text;
+      dot.className = 'w-2.5 h-2.5 rounded-full ' + (
+        mode === 'online' ? 'bg-emerald-400' :
+        mode === 'offline' ? 'bg-sky-400' : 'bg-amber-400 animate-pulse'
+      );
+    }
+
+    // ====== 導覽列渲染 ======
+    function renderNav() {
+      const dNav = document.getElementById('desktopNav');
+      const mNav = document.getElementById('mobileNav');
+      dNav.innerHTML = TABS.map(t => `
+        <button data-tab="${t.id}" class="nav-btn flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-sm font-black transition ${
+          currentTab === t.id ? 'bg-azure-500 text-white shadow-sm' : 'text-azure-700 hover:bg-white'
+        }">
+          <span>${t.icon}</span><span>${t.label}</span>
+        </button>
+      `).join('');
+
+      mNav.innerHTML = TABS.map(t => `
+        <button data-tab="${t.id}" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition ${
+          currentTab === t.id ? 'bg-azure-100 text-azure-700 font-black' : 'text-azure-500 font-bold'
+        }">
+          <span class="text-lg leading-none">${t.icon}</span>
+          <span class="text-[10px] mt-1 leading-none">${t.label}</span>
+        </button>
+      `).join('');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentTab = btn.dataset.tab;
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+          document.getElementById(`tab-${currentTab}`).classList.remove('hidden');
+          renderNav();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    // ====== 分頁 2：每日行程渲染 ======
+    function renderItinerary() {
+      const selector = document.getElementById('daySelector');
+      selector.innerHTML = ITINERARY_DATA.map(d => `
+        <button data-day="${d.day}" class="day-btn shrink-0 px-4 py-2.5 rounded-2xl border-2 text-left transition ${
+          currentDay === d.day
+            ? 'bg-azure-500 border-azure-600 text-white shadow-bubble'
+            : 'bg-white border-azure-100 text-azure-800 hover:border-azure-300'
+        }">
+          <div class="text-[10px] font-bold opacity-85">${d.date}</div>
+          <div class="text-sm font-black">Day ${d.day}</div>
+        </button>
+      `).join('');
+
+      selector.querySelectorAll('.day-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentDay = Number(btn.dataset.day);
+          renderItinerary();
+        });
+      });
+
+      const dayData = ITINERARY_DATA.find(d => d.day === currentDay);
+      document.getElementById('daySummaryCard').innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-azure-100 text-azure-800 text-xs font-black mb-1.5">Day ${dayData.day} ｜ ${dayData.date}</span>
+            <h2 class="text-xl font-black text-azure-900">${dayData.title}</h2>
+          </div>
+          <div class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-azure-50 border border-azure-100 text-xs font-bold text-azure-700 self-start">
+            <span>🏨</span><span>住宿：${dayData.hotel}</span>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('dayTimeline').innerHTML = dayData.items.map((item, idx) => `
+        <div class="flex gap-3 sm:gap-4">
+          <div class="flex flex-col items-center shrink-0 w-14">
+            <div class="text-xs font-black text-azure-700 bg-azure-100 px-2 py-1 rounded-xl w-full text-center">${item.time}</div>
+            ${idx < dayData.items.length - 1 ? '<div class="w-0.5 flex-1 bg-azure-200 my-1"></div>' : ''}
+          </div>
+          <div class="flex-1 bg-white rounded-3xl hand-drawn-border p-4 shadow-sm mb-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xl">${item.icon}</span>
+                <span class="text-sm sm:text-base font-black text-azure-900">${item.name}</span>
+              </div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-50 border border-sky-200 text-azure-700 text-[11px] font-bold">${item.mode}</span>
+                <span class="text-xs font-medium text-azure-500">預計：${item.stay}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ====== 分頁 4：記帳渲染與計算 ======
+    function syncPayerSelect() {
+      const sel = document.getElementById('expPayer');
+      const prev = sel.value;
+      sel.innerHTML = settings.travelers.map((name, i) => `
+        <option value="${i}">${name}</option>
+      `).join('');
+      if (prev !== '' && Number(prev) < 3) sel.value = prev;
+    }
+
+    function renderBudget() {
+      const rate = Number(settings.rate) || 0.21;
+      document.getElementById('exchangeRateInput').value = rate;
+      settings.travelers.forEach((n, i) => {
+        const el = document.getElementById(`travelerName${i}`);
+        if (document.activeElement !== el) el.value = n;
+      });
+      syncPayerSelect();
+
+      let totalTwd = 0;
+      const catTotals = {};
+      const paidBy = [0, 0, 0];
+
+      expenses.forEach(exp => {
+        const amt = Number(exp.amount) || 0;
+        const twd = exp.currency === 'TWD' ? amt : amt * rate;
+        totalTwd += twd;
+        const cat = exp.category || '其他';
+        catTotals[cat] = (catTotals[cat] || 0) + twd;
+        const pIdx = Number(exp.payerIndex) || 0;
+        if (paidBy[pIdx] !== undefined) paidBy[pIdx] += twd;
+      });
+
+      const perPerson = totalTwd / 3;
+      document.getElementById('totalTwd').textContent = `NT$ ${Math.round(totalTwd).toLocaleString()}`;
+      document.getElementById('totalJpyEquiv').textContent = `約 ¥${Math.round(totalTwd / rate).toLocaleString()} JPY`;
+      document.getElementById('perPersonTwd').textContent = `NT$ ${Math.round(perPerson).toLocaleString()}`;
+      document.getElementById('perPersonJpy').textContent = `約 ¥${Math.round(perPerson / rate).toLocaleString()} JPY / 人`;
+      document.getElementById('expenseCount').textContent = `${expenses.length} 筆`;
+
+      // 分類比例
+      const catEntries = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+      document.getElementById('categoryBreakdown').innerHTML = catEntries.length === 0
+        ? '<p class="text-xs text-azure-400 py-2">尚無花費資料</p>'
+        : catEntries.map(([cat, val]) => {
+            const pct = totalTwd > 0 ? Math.round((val / totalTwd) * 100) : 0;
+            return `
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs font-bold">
+                  <span class="text-azure-800">${cat}</span>
+                  <span class="text-azure-600">NT$ ${Math.round(val).toLocaleString()} (${pct}%)</span>
+                </div>
+                <div class="w-full h-2.5 bg-azure-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-azure-500 rounded-full" style="width:${pct}%"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      // 3 人結算
+      document.getElementById('settlementBreakdown').innerHTML = settings.travelers.map((name, i) => {
+        const diff = Math.round(paidBy[i] - perPerson);
+        const badge = diff > 0
+          ? `<span class="text-emerald-600 font-black">應收 NT$ ${diff.toLocaleString()}</span>`
+          : diff < 0
+            ? `<span class="text-warmcoral font-black">應付 NT$ ${Math.abs(diff).toLocaleString()}</span>`
+            : `<span class="text-azure-500 font-bold">已打平</span>`;
+        return `
+          <div class="flex items-center justify-between p-2.5 rounded-2xl bg-azure-50/70 border border-azure-100">
+            <div>
+              <div class="text-xs font-black text-azure-900">${name}</div>
+              <div class="text-[11px] text-azure-500">已代墊 NT$ ${Math.round(paidBy[i]).toLocaleString()}</div>
+            </div>
+            <div class="text-xs">${badge}</div>
+          </div>
+        `;
+      }).join('');
+
+      // 明細列表
+      const sorted = [...expenses].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      document.getElementById('expenseList').innerHTML = sorted.length === 0
+        ? '<p class="text-xs text-azure-400 text-center py-4">還沒有任何花費紀錄，快來新增第一筆吧！</p>'
+        : sorted.map(exp => {
+            const payerName = settings.travelers[Number(exp.payerIndex) || 0] || '旅伴 A';
+            const amt = Number(exp.amount) || 0;
+            const twd = exp.currency === 'TWD' ? amt : amt * rate;
+            return `
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-2xl bg-azure-50/60 border border-azure-100">
+                <div class="space-y-0.5 min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="px-2 py-0.5 rounded-lg bg-white text-azure-700 text-[10px] font-black border border-azure-200">${exp.date}</span>
+                    <span class="px-2 py-0.5 rounded-lg bg-azure-100 text-azure-800 text-[10px] font-bold">${exp.category}</span>
+                    <span class="text-sm font-black text-azure-900 truncate">${exp.title}</span>
+                  </div>
+                  <div class="text-[11px] text-azure-600 font-medium">付款人：<strong>${payerName}</strong></div>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                  <div class="text-right">
+                    <div class="text-sm font-black text-azure-900">${exp.currency === 'JPY' ? '¥' : 'NT$'}${amt.toLocaleString()}</div>
+                    ${exp.currency === 'JPY' ? `<div class="text-[10px] text-azure-500">≈ NT$ ${Math.round(twd).toLocaleString()}</div>` : ''}
+                  </div>
+                  <div class="flex gap-1">
+                    <button data-edit="${exp.id}" class="exp-edit-btn px-2.5 py-1.5 rounded-xl bg-white border border-azure-200 text-xs font-bold text-azure-700 hover:bg-azure-100">編輯</button>
+                    <button data-del="${exp.id}" class="exp-del-btn px-2.5 py-1.5 rounded-xl bg-white border border-red-200 text-xs font-bold text-warmcoral hover:bg-red-50">刪除</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      document.querySelectorAll('.exp-edit-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = expenses.find(e => e.id === btn.dataset.edit);
+          if (!item) return;
+          document.getElementById('editExpenseId').value = item.id;
+          document.getElementById('expenseFormTitle').textContent = '✏️ 編輯花費';
+          document.getElementById('cancelEditExpenseBtn').classList.remove('hidden');
+          document.getElementById('expDate').value = item.date;
+          document.getElementById('expTitle').value = item.title;
+          const stdCats = ['餐飲', '交通', '住宿', '門票', '伴手禮'];
+          if (stdCats.includes(item.category)) {
+            document.getElementById('expCategory').value = item.category;
+            document.getElementById('customCatWrap').classList.add('hidden');
+          } else {
+            document.getElementById('expCategory').value = '其他';
+            document.getElementById('customCatWrap').classList.remove('hidden');
+            document.getElementById('expCustomCategory').value = item.category;
+          }
+          document.getElementById('expAmount').value = item.amount;
+          document.getElementById('expCurrency').value = item.currency;
+          document.getElementById('expPayer').value = item.payerIndex;
+          document.getElementById('expenseForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+
+      document.querySelectorAll('.exp-del-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          await removeExpense(btn.dataset.del);
+        });
+      });
+    }
+
+    // ====== 分頁 5：行李清單渲染 ======
+    function renderPacking() {
+      const total = packingItems.length;
+      const done = packingItems.filter(i => i.checked).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      document.getElementById('packingProgressText').textContent = `已完成 ${done} / ${total} 項 (${pct}%)`;
+      document.getElementById('packingProgressBar').style.width = `${pct}%`;
+
+      const groups = {};
+      packingItems.forEach(item => {
+        const cat = item.category || '旅遊小物';
+        if (!groups[cat]) groups[cat] = [];
+        groups[cat].push(item);
+      });
+
+      const order = ['重要證件', '衣物穿搭', '電子用品', '個人藥品/盥洗', '旅遊小物'];
+      const keys = Object.keys(groups).sort((a, b) => {
+        const ia = order.indexOf(a), ib = order.indexOf(b);
+        return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+      });
+
+      document.getElementById('packingGroups').innerHTML = keys.map(cat => `
+        <div class="bg-white rounded-3xl hand-drawn-border p-5 shadow-cute space-y-3">
+          <h3 class="text-sm font-black text-azure-900 flex items-center justify-between">
+            <span>${cat}</span>
+            <span class="text-xs font-bold text-azure-500">${groups[cat].filter(i => i.checked).length}/${groups[cat].length}</span>
+          </h3>
+          <div class="space-y-2">
+            ${groups[cat].map(item => `
+              <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl ${item.checked ? 'bg-azure-50/50 opacity-75' : 'bg-azure-50'} border border-azure-100">
+                <label class="flex items-center gap-2.5 flex-1 min-w-0 cursor-pointer">
+                  <input type="checkbox" data-toggle="${item.id}" class="pack-toggle w-5 h-5 rounded-lg border-2 border-azure-300 accent-azure-500 shrink-0" ${item.checked ? 'checked' : ''} />
+                  <span class="text-sm font-bold ${item.checked ? 'line-through text-azure-400' : 'text-azure-900'} truncate">${item.name}</span>
+                </label>
+                <div class="flex gap-1 shrink-0">
+                  <button data-edit-pack="${item.id}" class="pack-edit px-2 py-1 rounded-xl bg-white border border-azure-200 text-[11px] font-bold text-azure-600">改名</button>
+                  <button data-del-pack="${item.id}" class="pack-del px-2 py-1 rounded-xl bg-white border border-red-200 text-[11px] font-bold text-warmcoral">刪</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.pack-toggle').forEach(cb => {
+        cb.addEventListener('change', async () => {
+          const item = packingItems.find(i => i.id === cb.dataset.toggle);
+          if (item) await updatePacking(item.id, { checked: cb.checked });
+        });
+      });
+
+      document.querySelectorAll('.pack-edit').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = packingItems.find(i => i.id === btn.dataset.editPack);
+          if (!item) return;
+          const row = btn.closest('div').parentElement;
+          row.innerHTML = `
+            <input type="text" value="${item.name.replace(/"/g, '&quot;')}" class="flex-1 px-3 py-1.5 rounded-xl border-2 border-azure-400 bg-white text-sm font-bold focus:outline-none" id="inlinePackInput" />
+            <button id="inlinePackSave" class="px-3 py-1.5 rounded-xl bg-azure-500 text-white text-xs font-black">儲存</button>
+          `;
+          const input = row.querySelector('#inlinePackInput');
+          input.focus();
+          row.querySelector('#inlinePackSave').addEventListener('click', async () => {
+            const val = input.value.trim();
+            if (val) await updatePacking(item.id, { name: val });
+            else renderPacking();
+          });
+        });
+      });
+
+      document.querySelectorAll('.pack-del').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          await deletePacking(btn.dataset.delPack);
+        });
+      });
+    }
+
+    // ====== 分頁 6：打卡地點渲染 ======
+    function renderSpots() {
+      const checkedCount = SPOTS_DATA.filter(s => settings.checkedSpots && settings.checkedSpots[s.id]).length;
+      document.getElementById('spotsProgressText').textContent = `已收集 ${checkedCount} / ${SPOTS_DATA.length} 個`;
+
+      document.getElementById('spotsGrid').innerHTML = SPOTS_DATA.map(spot => {
+        const isChecked = !!(settings.checkedSpots && settings.checkedSpots[spot.id]);
+        return `
+          <button data-spot="${spot.id}" class="spot-card text-left rounded-3xl p-5 border-2 transition shadow-cute ${
+            isChecked
+              ? 'bg-azure-500 border-azure-600 text-white'
+              : 'bg-white border-azure-100 hover:border-azure-300 text-azure-900'
+          }">
+            <div class="flex items-start justify-between gap-2">
+              <div class="w-12 h-12 rounded-2xl ${isChecked ? 'bg-white/20' : 'bg-azure-50'} flex items-center justify-center text-2xl shrink-0">
+                ${spot.emoji}
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-black ${
+                isChecked ? 'bg-white text-azure-700' : 'bg-azure-100 text-azure-700'
+              }">
+                ${isChecked ? '✅ 已打卡' : '點擊打卡'}
+              </span>
+            </div>
+            <div class="mt-3">
+              <div class="text-[11px] font-bold ${isChecked ? 'text-azure-100' : 'text-azure-500'}">${spot.area} · ${spot.tag}</div>
+              <h3 class="text-lg font-black mt-0.5">${spot.name}</h3>
+              <p class="text-xs mt-1 ${isChecked ? 'text-azure-100' : 'text-azure-600'} leading-relaxed">${spot.desc}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.spot-card').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = btn.dataset.spot;
+          const next = { ...(settings.checkedSpots || {}) };
+          next[id] = !next[id];
+          settings.checkedSpots = next;
+          renderSpots();
+          await saveSettings();
+          showToast(next[id] ? '打卡成功！' : '已取消打卡');
+        });
+      });
+    }
+
+    // ====== 資料儲存與雲端同步層 (Firebase) ======
+    async function saveSettings() {
+      if (db && user) {
+        try {
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'main'), settings, { merge: true });
+        } catch (e) { console.error(e); }
+      }
+    }
+
+    async function saveExpense(data, editId) {
+      if (db && user) {
+        try {
+          if (editId) {
+            await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'expenses', editId), data);
+          } else {
+            await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'expenses'), { ...data, createdAt: Date.now() });
+          }
+          showToast(editId ? '已更新花費' : '已新增花費');
+        } catch (e) { console.error(e); }
+      } else {
+        if (editId) {
+          const idx = expenses.findIndex(x => x.id === editId);
+          if (idx > -1) expenses[idx] = { ...expenses[idx], ...data };
+        } else {
+          expenses.push({ id: 'local_' + Date.now(), ...data, createdAt: Date.now() });
+        }
+        renderBudget();
+        showToast('已更新（本機暫存）');
+      }
+    }
+
+    async function removeExpense(id) {
+      if (db && user) {
+        try {
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'expenses', id));
+          showToast('已刪除花費');
+        } catch (e) { console.error(e); }
+      } else {
+        expenses = expenses.filter(x => x.id !== id);
+        renderBudget();
+      }
+    }
+
+    async function addPacking(category, name) {
+      const payload = { category, name, checked: false, createdAt: Date.now() };
+      if (db && user) {
+        try {
+          await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'packing'), payload);
+          showToast('已加入行李清單');
+        } catch (e) { console.error(e); }
+      } else {
+        packingItems.push({ id: 'local_' + Date.now(), ...payload });
+        renderPacking();
+      }
+    }
+
+    async function updatePacking(id, patch) {
+      if (db && user) {
+        try {
+          await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'packing', id), patch);
+        } catch (e) { console.error(e); }
+      } else {
+        const idx = packingItems.findIndex(x => x.id === id);
+        if (idx > -1) packingItems[idx] = { ...packingItems[idx], ...patch };
+        renderPacking();
+      }
+    }
+
+    async function deletePacking(id) {
+      if (db && user) {
+        try {
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'packing', id));
+          showToast('已刪除項目');
+        } catch (e) { console.error(e); }
+      } else {
+        packingItems = packingItems.filter(x => x.id !== id);
+        renderPacking();
+      }
+    }
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === 'undefined') {
+          packingItems = DEFAULT_PACKING.map((p, i) => ({ id: 'def_' + i, ...p }));
+          setSyncStatus('offline', '單機預覽模式');
+          renderBudget(); renderPacking(); renderSpots();
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        user = auth.currentUser;
+        if (!user) return;
+
+        setSyncStatus('online', '旅伴即時共編中');
+
+        // 監聽設定
+        onSnapshot(
+          doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'main'),
+          snap => {
+            if (snap.exists()) {
+              settings = { ...settings, ...snap.data() };
+            }
+            renderBudget();
+            renderSpots();
+          },
+          err => console.error('settings error:', err)
+        );
+
+        // 監聽記帳
+        onSnapshot(
+          collection(db, 'artifacts', appId, 'public', 'data', 'expenses'),
+          snap => {
+            expenses = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            renderBudget();
+          },
+          err => console.error('expenses error:', err)
+        );
+
+        // 監聽行李（若首次為空，自動匯入預設清單）
+        let seededPacking = false;
+        onSnapshot(
+          collection(db, 'artifacts', appId, 'public', 'data', 'packing'),
+          async snap => {
+            if (snap.empty && !seededPacking) {
+              seededPacking = true;
+              for (const item of DEFAULT_PACKING) {
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'packing'), {
+                  ...item, createdAt: Date.now()
+                });
+              }
+              return;
+            }
+            packingItems = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            renderPacking();
+          },
+          err => console.error('packing error:', err)
+        );
+      } catch (e) {
+        console.error('Firebase init failed:', e);
+        packingItems = DEFAULT_PACKING.map((p, i) => ({ id: 'def_' + i, ...p }));
+        setSyncStatus('offline', '單機模式');
+        renderBudget(); renderPacking(); renderSpots();
+      }
+    }
+
+    // ====== 事件綁定 ======
+    document.getElementById('expCategory').addEventListener('change', e => {
+      document.getElementById('customCatWrap').classList.toggle('hidden', e.target.value !== '其他');
+    });
+
+    document.getElementById('exchangeRateInput').addEventListener('change', async e => {
+      const val = parseFloat(e.target.value);
+      if (val > 0) {
+        settings.rate = val;
+        renderBudget();
+        await saveSettings();
+        showToast('匯率已更新');
+      }
+    });
+
+    [0, 1, 2].forEach(i => {
+      document.getElementById(`travelerName${i}`).addEventListener('change', async e => {
+        const val = e.target.value.trim() || `旅伴 ${['A', 'B', 'C'][i]}`;
+        settings.travelers[i] = val;
+        renderBudget();
+        await saveSettings();
+        showToast('已更新旅伴名稱');
+      });
+    });
+
+    document.getElementById('cancelEditExpenseBtn').addEventListener('click', () => {
+      document.getElementById('editExpenseId').value = '';
+      document.getElementById('expenseFormTitle').textContent = '➕ 新增一筆花費';
+      document.getElementById('cancelEditExpenseBtn').classList.add('hidden');
+      document.getElementById('expenseForm').reset();
+      document.getElementById('customCatWrap').classList.add('hidden');
+    });
+
+    document.getElementById('expenseForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const editId = document.getElementById('editExpenseId').value;
+      const catSel = document.getElementById('expCategory').value;
+      const customCat = document.getElementById('expCustomCategory').value.trim();
+      const data = {
+        date: document.getElementById('expDate').value,
+        title: document.getElementById('expTitle').value.trim(),
+        category: catSel === '其他' ? (customCat || '其他') : catSel,
+        amount: parseFloat(document.getElementById('expAmount').value) || 0,
+        currency: document.getElementById('expCurrency').value,
+        payerIndex: Number(document.getElementById('expPayer').value) || 0,
+      };
+      if (!data.title) return;
+      await saveExpense(data, editId || null);
+      document.getElementById('editExpenseId').value = '';
+      document.getElementById('expenseFormTitle').textContent = '➕ 新增一筆花費';
+      document.getElementById('cancelEditExpenseBtn').classList.add('hidden');
+      e.target.reset();
+      document.getElementById('customCatWrap').classList.add('hidden');
+    });
+
+    document.getElementById('packingForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const name = document.getElementById('packItemName').value.trim();
+      if (!name) return;
+      await addPacking(document.getElementById('packCategory').value, name);
+      document.getElementById('packItemName').value = '';
+    });
+
+    // 啟動
+    renderNav();
+    renderItinerary();
+    renderBudget();
+    renderSpots();
+    initFirebase();
+  </script>
+</body>
+</html>
